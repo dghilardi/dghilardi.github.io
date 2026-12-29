@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 · d71.dev</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script>
+      try {
+        const stored = localStorage.getItem("d71-theme");
+        if (stored === "light" || stored === "dark") {
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="mast wrap">
+      <a class="brand" href="/" aria-label="d71.dev home">
+        <svg aria-hidden="true" viewBox="0 0 84 36" fill="none">
+          <path d="M21 5v25M21 15.5a8.5 8.5 0 1 0 0 14.5" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M31 8h17l-9 22" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M56 12.5 62 8v22" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="74" cy="27.5" r="3.6" fill="var(--amber)" />
+        </svg>
+      </a>
+    </header>
+
+    <main class="wrap notfound">
+      <h1>404<span>.</span></h1>
+      <p>No project or documentation site is mounted at this path on d71.dev.</p>
+      <div class="notfound-routes">
+        <a class="btn btn-primary" href="/">Back to d71.dev</a>
+        <a class="btn btn-quiet" href="/lekton/">/lekton/</a>
+        <a class="btn btn-quiet" href="/megaphone-website/">/megaphone-website/</a>
+        <a class="btn btn-quiet" href="/panrelease/">/panrelease/</a>
+        <a class="btn btn-quiet" href="/pucli/">/pucli/</a>
+      </div>
+    </main>
+  </body>
+</html>

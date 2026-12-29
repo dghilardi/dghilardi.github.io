@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>d71.dev — Open-Source Tools &amp; Systems Workbench</title>
+    <meta
+      name="description"
+      content="Open-source developer tools, distributed systems, and engineering experiments hosted under d71.dev — Lekton, Megaphone, Panrelease, pucli, and Hailstorm."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://d71.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="d71.dev — Open-Source Tools &amp; Systems Workbench" />
+    <meta
+      property="og:description"
+      content="Open-source developer tools, distributed systems, and engineering experiments hosted under d71.dev."
+    />
+    <meta property="og:url" content="https://d71.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#11100e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "d71.dev",
+        "url": "https://d71.dev/",
+        "description": "Open-source developer tools, distributed systems, and workbench experiments.",
+        "hasPart": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Lekton",
+            "url": "https://d71.dev/lekton/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Megaphone",
+            "url": "https://d71.dev/megaphone-website/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Panrelease",
+            "url": "https://d71.dev/panrelease/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "pucli",
+            "url": "https://d71.dev/pucli/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Hailstorm",
+            "url": "https://hailstorm-rs.github.io/"
+          }
+        ]
+      }
+    </script>
+    <script>
+      try {
+        const stored = localStorage.getItem("d71-theme");
+        if (stored === "light" || stored === "dark") {
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="mast wrap">
+      <a class="brand" href="#top" aria-label="d71.dev home">
+        <svg aria-hidden="true" viewBox="0 0 84 36" fill="none">
+          <path
+            d="M21 5v25M21 15.5a8.5 8.5 0 1 0 0 14.5"
+            stroke="currentColor"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M31 8h17l-9 22"
+            stroke="currentColor"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M56 12.5 62 8v22"
+            stroke="currentColor"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="74" cy="27.5" r="3.6" fill="var(--amber)" />
+        </svg>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#workbench">Workbench</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+
+      <div class="mast-tools">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Switch color theme"
+          aria-pressed="true"
+        >
+          <svg
+            aria-hidden="true"
+            class="icon-sun"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
+            />
+          </svg>
+          <svg
+            aria-hidden="true"
+            class="icon-moon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10Z" />
+          </svg>
+        </button>
+
+        <a
+          class="icon-btn"
+          href="https://github.com/dghilardi"
+          aria-label="GitHub repositories"
+          title="GitHub"
+        >
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.55v-2.14c-3.21.7-3.89-1.37-3.89-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">d71<span class="dot">.</span>dev</h1>
+          <p class="hero-lead">
+            Open-source developer tools, distributed systems, and engineering experiments — built
+            mostly in Rust and documented directly under this domain.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              Browse projects
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+            <a class="btn btn-quiet" href="https://github.com/dghilardi?tab=repositories">
+              All repositories
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-meta" aria-label="Workbench summary">
+            <span><i class="live-dot" aria-hidden="true"></i>4 docs hosted on d71.dev</span>
+            <span>5 flagship systems</span>
+            <span>Rust · TypeScript · K8s</span>
+          </div>
+        </div>
+
+        <figure class="schematic-panel" aria-label="Interactive route map of d71.dev projects">
+          <div class="schematic-bar">
+            <span>ROUTE TOPOLOGY</span>
+            <span id="schematic-readout" class="schematic-readout">https://d71.dev/</span>
+          </div>
+
+          <svg
+            id="route-schematic"
+            class="schematic"
+            viewBox="0 0 520 330"
+            fill="none"
+            role="img"
+            aria-label="Diagram connecting d71.dev root to Lekton, Megaphone, Panrelease, pucli, and Hailstorm"
+          >
+            <defs>
+              <pattern id="bench-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="8" cy="8" r="0.9" fill="var(--line-strong)" opacity="0.6" />
+              </pattern>
+            </defs>
+
+            <rect width="520" height="330" fill="url(#bench-dots)" opacity="0.55" />
+
+            <!-- Routing tracks -->
+            <path
+              class="route-track"
+              data-route="lekton"
+              style="--track-color: var(--c-lekton)"
+              d="M 118 165 H 184 V 44 H 264"
+            />
+            <path
+              class="route-track"
+              data-route="megaphone"
+              style="--track-color: var(--c-megaphone)"
+              d="M 118 165 H 198 V 104 H 264"
+            />
+            <path
+              class="route-track"
+              data-route="panrelease"
+              style="--track-color: var(--c-panrelease)"
+              d="M 118 165 H 264"
+            />
+            <path
+              class="route-track"
+              data-route="pucli"
+              style="--track-color: var(--c-pucli)"
+              d="M 118 165 H 198 V 226 H 264"
+            />
+            <path
+              class="route-track"
+              data-route="hailstorm"
+              style="--track-color: var(--c-hailstorm)"
+              stroke-dasharray="4 4"
+              d="M 118 165 H 184 V 286 H 264"
+            />
+
+            <!-- Central hub -->
+            <g transform="translate(66 165)">
+              <circle r="48" class="hub-ring" />
+              <circle r="36" fill="var(--bg)" stroke="var(--line-strong)" stroke-width="1.3" />
+              <circle cx="52" cy="0" r="3.5" fill="var(--amber)" />
+              <text
+                x="0"
+                y="-2"
+                text-anchor="middle"
+                fill="var(--ink)"
+                font-family="Bricolage Grotesque, sans-serif"
+                font-size="16"
+                font-weight="700"
+              >
+                d71
+              </text>
+              <text
+                x="0"
+                y="14"
+                text-anchor="middle"
+                fill="var(--amber-text)"
+                font-family="JetBrains Mono, monospace"
+                font-size="9.5"
+              >
+                .dev
+              </text>
+            </g>
+
+            <!-- Target Nodes -->
+            <a href="#proj-lekton" class="route-node" data-route="lekton" data-url="https://d71.dev/lekton/" style="--node-color: var(--c-lekton)">
+              <rect class="node-box" x="264" y="21" width="236" height="46" rx="8" />
+              <circle cx="282" cy="44" r="4.2" fill="var(--c-lekton)" />
+              <text class="node-title" x="296" y="40">Lekton</text>
+              <text class="node-path" x="296" y="56">/lekton/</text>
+            </a>
+
+            <a href="#proj-megaphone" class="route-node" data-route="megaphone" data-url="https://d71.dev/megaphone-website/" style="--node-color: var(--c-megaphone)">
+              <rect class="node-box" x="264" y="81" width="236" height="46" rx="8" />
+              <circle cx="282" cy="104" r="4.2" fill="var(--c-megaphone)" />
+              <text class="node-title" x="296" y="100">Megaphone</text>
+              <text class="node-path" x="296" y="116">/megaphone-website/</text>
+            </a>
+
+            <a href="#proj-panrelease" class="route-node" data-route="panrelease" data-url="https://d71.dev/panrelease/" style="--node-color: var(--c-panrelease)">
+              <rect class="node-box" x="264" y="142" width="236" height="46" rx="8" />
+              <circle cx="282" cy="165" r="4.2" fill="var(--c-panrelease)" />
+              <text class="node-title" x="296" y="161">Panrelease</text>
+              <text class="node-path" x="296" y="177">/panrelease/</text>
+            </a>
+
+            <a href="#proj-pucli" class="route-node" data-route="pucli" data-url="https://d71.dev/pucli/" style="--node-color: var(--c-pucli)">
+              <rect class="node-box" x="264" y="203" width="236" height="46" rx="8" />
+              <circle cx="282" cy="226" r="4.2" fill="var(--c-pucli)" />
+              <text class="node-title" x="296" y="222">pucli</text>
+              <text class="node-path" x="296" y="238">/pucli/</text>
+            </a>
+
+            <a href="#proj-hailstorm" class="route-node" data-route="hailstorm" data-url="https://hailstorm-rs.github.io/" style="--node-color: var(--c-hailstorm)">
+              <rect class="node-box" x="264" y="263" width="236" height="46" rx="8" />
+              <circle cx="282" cy="286" r="4.2" fill="var(--c-hailstorm)" />
+              <text class="node-title" x="296" y="282">Hailstorm</text>
+              <text class="node-path" x="296" y="298">hailstorm-rs.github.io</text>
+            </a>
+          </svg>
+        </figure>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="projects-heading">Featured projects</h2>
+            <p class="section-sub">Active tools with dedicated documentation and live sites.</p>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+              All (<span data-count="all">5</span>)
+            </button>
+            <button class="filter-btn" type="button" data-filter="hosted" aria-pressed="false">
+              Hosted here
+            </button>
+            <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">
+              Distributed &amp; Platform
+            </button>
+            <button class="filter-btn" type="button" data-filter="cli" aria-pressed="false">
+              CLI &amp; DevEx
+            </button>
+          </div>
+        </div>
+
+        <div class="ledger" id="project-ledger">
+          <article
+            id="proj-lekton"
+            class="entry"
+            data-route="lekton"
+            data-categories="hosted systems"
+            style="--p-color: var(--c-lekton)"
+          >
+            <div class="entry-grid">
+              <div class="entry-id">
+                <div class="entry-title-row">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <h3><a href="/lekton/">Lekton</a></h3>
+                </div>
+                <span class="entry-route">d71.dev/lekton/</span>
+              </div>
+
+              <div class="entry-body">
+                <p>
+                  High-performance, self-hosted Internal Developer Portal. Brings guides, OpenAPI
+                  and AsyncAPI specs, and prompts from Git into one portal for engineering teams and
+                  their AI agents, with RBAC built in.
+                </p>
+                <ul class="entry-tags">
+                  <li>Rust</li>
+                  <li>OpenAPI &amp; AsyncAPI</li>
+                  <li>RBAC</li>
+                  <li>Developer Portal</li>
+                </ul>
+
+                <details class="spec-details">
+                  <summary>Architecture &amp; links</summary>
+                  <div class="spec-content">
+                    <p>
+                      Dynamically indexes Git repositories into a fast catalog with live schema
+                      rendering and reviewed documentation workflows, without heavy Backstage
+                      overhead.
+                    </p>
+                    <div class="sub-links">
+                      <a href="/lekton/">Documentation</a>
+                      <a href="https://github.com/dghilardi/lekton">Source on GitHub</a>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="entry-actions">
+                <a class="link-pill" href="/lekton/">
+                  Docs
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a class="link-text" href="https://github.com/dghilardi/lekton">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            id="proj-megaphone"
+            class="entry"
+            data-route="megaphone"
+            data-categories="hosted systems"
+            style="--p-color: var(--c-megaphone)"
+          >
+            <div class="entry-grid">
+              <div class="entry-id">
+                <div class="entry-title-row">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <h3><a href="/megaphone-website/">Megaphone</a></h3>
+                </div>
+                <span class="entry-route">d71.dev/megaphone-website/</span>
+              </div>
+
+              <div class="entry-body">
+                <p>
+                  Self-hosted HTTP broker that streams backend events to browsers and services over
+                  short-lived channels using HTTP streaming and long-polling.
+                </p>
+                <ul class="entry-tags">
+                  <li>Rust</li>
+                  <li>HTTP Streaming</li>
+                  <li>NDJSON</li>
+                  <li>Kubernetes Operator</li>
+                </ul>
+
+                <details class="spec-details">
+                  <summary>Ecosystem repositories</summary>
+                  <div class="spec-content">
+                    <p>
+                      Includes the core broker, typed async Rust client, browser/Node.js RxJS
+                      client, a chat demo, and an experimental Kubernetes operator.
+                    </p>
+                    <div class="sub-links">
+                      <a href="https://github.com/dghilardi/megaphone">megaphone (broker)</a>
+                      <a href="https://github.com/dghilardi/megaphone-client">megaphone-client (Rust)</a>
+                      <a href="https://github.com/dghilardi/megaphone-js">megaphone-js (TS/RxJS)</a>
+                      <a href="https://github.com/dghilardi/megaphone-operator">megaphone-operator (K8s)</a>
+                      <a href="https://github.com/dghilardi/megaphone-demo">megaphone-demo</a>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="entry-actions">
+                <a class="link-pill" href="/megaphone-website/">
+                  Docs
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a class="link-text" href="https://github.com/dghilardi/megaphone">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            id="proj-panrelease"
+            class="entry"
+            data-route="panrelease"
+            data-categories="hosted cli"
+            style="--p-color: var(--c-panrelease)"
+          >
+            <div class="entry-grid">
+              <div class="entry-id">
+                <div class="entry-title-row">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <h3><a href="/panrelease/">Panrelease</a></h3>
+                </div>
+                <span class="entry-route">d71.dev/panrelease/</span>
+              </div>
+
+              <div class="entry-body">
+                <p>
+                  Release Cargo, npm, Maven, Gradle, and custom manifests together — synchronizing
+                  versions, updating changelogs, running hooks, and creating one Git tag in a single
+                  command.
+                </p>
+                <ul class="entry-tags">
+                  <li>Rust</li>
+                  <li>Monorepo Release</li>
+                  <li>Cargo · npm · JVM</li>
+                </ul>
+
+                <details class="spec-details">
+                  <summary>Quick install</summary>
+                  <div class="spec-content">
+                    <div class="cmd-row">
+                      <code>cargo install panrelease --locked</code>
+                      <button class="copy-btn" type="button" data-copy="cargo install panrelease --locked">
+                        Copy
+                      </button>
+                    </div>
+                    <div class="cmd-row">
+                      <code>npm install --global panrelease</code>
+                      <button class="copy-btn" type="button" data-copy="npm install --global panrelease">
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="entry-actions">
+                <a class="link-pill" href="/panrelease/">
+                  Docs
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a class="link-text" href="https://github.com/dghilardi/panrelease">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            id="proj-pucli"
+            class="entry"
+            data-route="pucli"
+            data-categories="hosted cli systems"
+            style="--p-color: var(--c-pucli)"
+          >
+            <div class="entry-grid">
+              <div class="entry-id">
+                <div class="entry-title-row">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <h3><a href="/pucli/">pucli</a></h3>
+                </div>
+                <span class="entry-route">d71.dev/pucli/</span>
+              </div>
+
+              <div class="entry-body">
+                <p>
+                  Focused command-line client for Apache Pulsar. Publish messages directly from your
+                  terminal and pipe incoming payloads into shell commands without boilerplate.
+                </p>
+                <ul class="entry-tags">
+                  <li>Apache Pulsar</li>
+                  <li>Shell Pipeline</li>
+                  <li>CLI</li>
+                </ul>
+              </div>
+
+              <div class="entry-actions">
+                <a class="link-pill" href="/pucli/">
+                  Docs
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a class="link-text" href="https://github.com/dghilardi/pucli">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            id="proj-hailstorm"
+            class="entry"
+            data-route="hailstorm"
+            data-categories="systems cli"
+            style="--p-color: var(--c-hailstorm)"
+          >
+            <div class="entry-grid">
+              <div class="entry-id">
+                <div class="entry-title-row">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <h3><a href="https://hailstorm-rs.github.io/">Hailstorm</a></h3>
+                </div>
+                <span class="entry-route">hailstorm-rs.github.io</span>
+              </div>
+
+              <div class="entry-body">
+                <p>
+                  Distributed load testing framework in Rust. Script virtual bots in Rune, shape
+                  traffic curves with mathematical formulas, and orchestrate runs across agents or
+                  from its desktop companion app.
+                </p>
+                <ul class="entry-tags">
+                  <li>Rust</li>
+                  <li>Rune Scripting</li>
+                  <li>Load Testing</li>
+                  <li>Desktop App</li>
+                </ul>
+
+                <details class="spec-details">
+                  <summary>Components</summary>
+                  <div class="spec-content">
+                    <p>
+                      Split between the distributed Rust engine and a cross-platform desktop UI for
+                      authoring, starting, and inspecting load runs in real time.
+                    </p>
+                    <div class="sub-links">
+                      <a href="https://hailstorm-rs.github.io/">hailstorm-rs.github.io</a>
+                      <a href="https://github.com/dghilardi/hailstorm">hailstorm (engine)</a>
+                      <a href="https://github.com/dghilardi/hailstorm-app">hailstorm-app (UI)</a>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="entry-actions">
+                <a class="link-pill" href="https://hailstorm-rs.github.io/">
+                  Site
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+                <a class="link-text" href="https://github.com/dghilardi/hailstorm">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p id="empty-filter" class="empty-state" hidden>No projects match this filter.</p>
+      </section>
+
+      <section id="workbench" class="section" aria-labelledby="workbench-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="workbench-heading">Workbench &amp; smaller tools</h2>
+            <p class="section-sub">Focused utilities, libraries, and experiments from the lab.</p>
+          </div>
+        </div>
+
+        <ul class="tools-list">
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/glaux">glaux</a>
+            <span class="tool-lang">Rust · MCP</span>
+            <p class="tool-desc">
+              Read-only Microsoft 365 mail from the terminal and MCP via Outlook on the web.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/asyncapiv3">asyncapiv3</a>
+            <span class="tool-lang">Rust</span>
+            <p class="tool-desc">
+              Strongly-typed Rust crate for parsing and working with AsyncAPI v3 specifications.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/devit">devit</a>
+            <span class="tool-lang">Rust · K8s</span>
+            <p class="tool-desc">
+              Day-to-day Kubernetes cluster management helpers for local and remote workflows.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/reify">reify</a>
+            <span class="tool-lang">Rust</span>
+            <p class="tool-desc">
+              Generate configuration files from templates hydrated with environment variables.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/port-plumber">port-plumber</a>
+            <span class="tool-lang">Rust</span>
+            <p class="tool-desc">
+              Utility to bind local ports automatically with custom initialization commands.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/run-that">run-that</a>
+            <span class="tool-lang">Rust</span>
+            <p class="tool-desc">
+              Minimal command and script runner for project automation.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/lucine">lucine</a>
+            <span class="tool-lang">Rust · Tauri</span>
+            <p class="tool-desc">
+              Experimental independent Linux desktop client for smart white bulbs.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/oclock">oclock</a>
+            <span class="tool-lang">Rust</span>
+            <p class="tool-desc">
+              Lightweight time tracking utility with an optional desktop tray applet.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/nss-dynhosts">nss-dynhosts</a>
+            <span class="tool-lang">Rust · Linux</span>
+            <p class="tool-desc">
+              Linux NSS plugin that binds external commands as dynamic hostname resolvers.
+            </p>
+          </li>
+
+          <li class="tool-row">
+            <a class="tool-name" href="https://github.com/dghilardi/t3-magi-theme">t3-magi-theme</a>
+            <span class="tool-lang">Theme</span>
+            <p class="tool-desc">
+              Neon Genesis Evangelion MAGI System dark interface theme for T3 Code.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <div class="foot-id">
+        <span>d71.dev</span>
+        <span aria-hidden="true">·</span>
+        <span>Open-source workbench</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/dghilardi">GitHub</a>
+        <a href="https://crates.io/users/dghilardi">crates.io</a>
+        <a href="https://hub.docker.com/u/dghila">Docker Hub</a>
+        <a href="https://www.npmjs.com/~dghila">npm</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
